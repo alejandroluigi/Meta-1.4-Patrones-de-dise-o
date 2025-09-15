@@ -2,22 +2,21 @@
 'https://plantuml.com/class-diagram
 
 interface NotificacionFactory{
-Notificador crearNotificador()
-Configurador crearConfigurador()
-Plantilla crearPlantilla()
+crearNotificador(): Notificador
+crearConfigurador(): Configurador
+crearPlantilla(): Plantilla
 }
-
 interface Notificador {
-void enviar(String destinatario, String mensaje)
-boolean verificarConexion()
+enviar(destinatario: String, mensaje: String): void
+verificarConexion(): boolean
 }
 interface Configurador{
-void configurar(String[] parametros)
-String obtenerConfiguracion()
+configurar(parametros: String[]): void
+obtenerConfiguracion(): String
 }
 interface Plantilla{
-String aplicarPlantilla(String mensaje)
-void setEstilo(String estilo)
+aplicarPlantilla(mensaje: String): String
+setEstilo(estilo: String): void
 }
 
 class SistemaNotificaciones{
@@ -25,25 +24,193 @@ class SistemaNotificaciones{
 -notificador: Notificador
 -configurador: Configurador
 -plantilla: Plantilla
+
++SistemaNotificaciones(factory: NotificacionFactory)
++inicializar(): void
++configurarSistema(parametros: String[]): void
++enviarNotificacion(destinatario: String, mensaje: String): void
++probarPlantilla(mensaje: String): void
++enviarNotificacionConFallback(destinatario: String, mensaje: String, factoryAlternativa: NotificacionFactory): void
 }
 
+class SendGridConfigurador{
+-apiKey: String
+-dominio: String
 
++configurar(parametros: String[]): void
++obtenerConfiguracion(): String
+}
 
+class SendGridNotificador{
++enviar(destinatario: String, mensaje: String): void
++verificarConexion(): boolean
+}
 
+class SendGridPlantilla{
+-estilo: String
 
++aplicarPlantilla(mensaje: String): String
++setEstilo(estilo: String): void
+}
 
+class SendGridFactory{
++crearNotificador(): Notificador
++crearConfigurador(): Configurador
++crearPlantilla(): Plantilla
+}
 
+class TwilioConfigurador{
+-accountSid: String
+-authToken: String
 
++configurar(parametros: String[]): void
++obtenerConfiguracion(): String
+}
 
+class TwilioNotificador{
++enviar(destinatario: String, mensaje: String): void
++verificarConexion(): boolean
+}
 
+class TwilioPlantilla{
+-estilo: String
 
++aplicarPlantilla(mensaje: String): String
++setEstilo(estilo: String): void
+}
 
+class TwilioFactory{
++crearNotificador(): Notificador
++crearConfigurador(): Configurador
++crearPlantilla(): Plantilla
+}
 
+class OneSignalPlantilla{
+-estilo: String
 
++aplicarPlantilla(mensaje: String): String
++setEstilo(estilo: String): void
+}
 
+class OneSignalConfigurador{
+-appId: String
+-apiKey: String
 
++configurar(parametros: String[]): void
++obtenerConfiguracion(): String
+}
 
+class OneSignalNotificador{
++enviar(destinatario: String, mensaje: String): void
++verificarConexion(): boolean
+}
 
+class OneSignalFactory{
++crearNotificador(): Notificador
++crearConfigurador(): Configurador
++crearPlantilla(): Plantilla
+}
 
+class NexmoPlantilla{
+-estilo: String
+
++aplicarPlantilla(mensaje: String): String
++setEstilo(estilo: String): void
+}
+
+class NexmoNotificador{
++enviar(destinatario: String, mensaje: String): void
++verificarConexion(): boolean
+}
+
+class NexmoConfigurador{
+-appSecret: String
+-apiKey: String
+
++configurar(parametros: String[]): void
++obtenerConfiguracion(): String
+}
+
+class NexmoFactory{
++crearNotificador(): Notificador
++crearConfigurador(): Configurador
++crearPlantilla(): Plantilla
+}
+
+class MailChimpPlantilla{
+-estilo: String
+
++aplicarPlantilla(mensaje: String): String
++setEstilo(estilo: String): void
+}
+
+class MailChimpNotificador{
++enviar(destinatario: String, mensaje: String): void
++verificarConexion(): boolean
+}
+
+class MailChimpConfigurador{
+-lista: String
+-apiKey: String
+
++configurar(parametros: String[]): void
++obtenerConfiguracion(): String
+}
+
+class MailChimpFactory{
++crearNotificador(): Notificador
++crearConfigurador(): Configurador
++crearPlantilla(): Plantilla
+}
+
+class FirebasePlantilla{
+-estilo: String
+
++aplicarPlantilla(mensaje: String): String
++setEstilo(estilo: String): void
+}
+
+class FirebaseConfigurador{
+-serverKey: String
+
++configurar(parametros: String[]): void
++obtenerConfiguracion(): String
+}
+
+class FirebaseNotificador{
++enviar(destinatario: String, mensaje: String): void
++verificarConexion(): boolean
+}
+
+class FirebaseFactory{
++crearNotificador(): Notificador
++crearConfigurador(): Configurador
++crearPlantilla(): Plantilla
+}
+
+FirebaseFactory o-- NotificacionFactory
+FirebaseNotificador o-- Notificador
+FirebaseConfigurador o-- Configurador
+FirebasePlantilla o-- Plantilla
+MailChimpFactory o-- NotificacionFactory
+MailChimpConfigurador o-- Configurador
+MailChimpNotificador o-- Notificador
+MailChimpPlantilla o-- Plantilla
+NexmoFactory o-- NotificacionFactory
+NexmoConfigurador o-- Configurador
+NexmoNotificador o-- Notificador
+NexmoPlantilla o-- Plantilla
+OneSignalFactory o-- NotificacionFactory
+OneSignalNotificador o-- Notificador
+OneSignalConfigurador o-- Configurador
+OneSignalPlantilla o-- Plantilla
+TwilioFactory o-- NotificacionFactory
+TwilioPlantilla o-- Plantilla
+TwilioNotificador o-- Notificador
+TwilioConfigurador o-- Configurador
+SendGridConfigurador o-- Configurador
+SendGridNotificador o-- Notificador
+SendGridPlantilla o-- Plantilla
+SendGridFactory o-- NotificacionFactory
 
 @enduml

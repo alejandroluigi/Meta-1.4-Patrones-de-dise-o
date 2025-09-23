@@ -124,7 +124,7 @@ class NexmoNotificador{
 }
 
 class NexmoConfigurador{
--appSecret: String
+-apiSecret: String
 -apiKey: String
 
 +configurar(parametros: String[]): void
@@ -188,29 +188,49 @@ class FirebaseFactory{
 +crearPlantilla(): Plantilla
 }
 
-FirebaseFactory o-- NotificacionFactory
-FirebaseNotificador o-- Notificador
-FirebaseConfigurador o-- Configurador
-FirebasePlantilla o-- Plantilla
-MailChimpFactory o-- NotificacionFactory
-MailChimpConfigurador o-- Configurador
-MailChimpNotificador o-- Notificador
-MailChimpPlantilla o-- Plantilla
+class Main {
++main(String[] args)
++ejecutarDemo(plataforma: String, proveedor: String, configuracion: String[])
++obtenerFactory(plataforma: String, proveedor: String) : NotificacionFactory
+}
+
+
+FirebaseFactory --|> NotificacionFactory
+FirebaseNotificador --|> Notificador
+FirebaseConfigurador --|> Configurador
+FirebasePlantilla --|> Plantilla
+
+MailChimpFactory --|> NotificacionFactory
+MailChimpConfigurador --|> Configurador
+MailChimpNotificador --|> Notificador
+MailChimpPlantilla --|> Plantilla
+
 NexmoFactory o-- NotificacionFactory
-NexmoConfigurador o-- Configurador
-NexmoNotificador o-- Notificador
-NexmoPlantilla o-- Plantilla
-OneSignalFactory o-- NotificacionFactory
-OneSignalNotificador o-- Notificador
-OneSignalConfigurador o-- Configurador
-OneSignalPlantilla o-- Plantilla
-TwilioFactory o-- NotificacionFactory
-TwilioPlantilla o-- Plantilla
-TwilioNotificador o-- Notificador
-TwilioConfigurador o-- Configurador
-SendGridConfigurador o-- Configurador
-SendGridNotificador o-- Notificador
-SendGridPlantilla o-- Plantilla
-SendGridFactory o-- NotificacionFactory
+NexmoConfigurador --|> Configurador
+NexmoNotificador --|> Notificador
+NexmoPlantilla --|> Plantilla
+
+OneSignalFactory --|> NotificacionFactory
+OneSignalNotificador --|> Notificador
+OneSignalConfigurador --|> Configurador
+OneSignalPlantilla --|> Plantilla
+
+TwilioFactory --|> NotificacionFactory
+TwilioPlantilla --|> Plantilla
+TwilioNotificador --|> Notificador
+TwilioConfigurador --|> Configurador
+
+SendGridConfigurador --|> Configurador
+SendGridNotificador --|> Notificador
+SendGridPlantilla --|> Plantilla
+SendGridFactory --|> NotificacionFactory
+
+SistemaNotificaciones --> NotificacionFactory : usa
+SistemaNotificaciones *-- Notificador
+SistemaNotificaciones *-- Configurador
+SistemaNotificaciones *-- Plantilla
+
+Main --> NotificacionFactory : obtiene
+Main --> SistemaNotificaciones : crea/usa
 
 @enduml
